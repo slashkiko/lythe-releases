@@ -165,7 +165,7 @@ details.trouble dd { margin: 2px 0 0; color: var(--fg-2); }
 .next { padding-block: 8px 72px; }
 .next h2 { font-family: var(--display); font-weight: 600; font-size: 28px; letter-spacing: -.01em; }
 .next .sub { margin-top: 6px; color: var(--fg-2); }
-.nlist { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px 28px; }
+.nlist { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px 28px; }
 .nlist h4 { margin: 0; font-size: 15px; font-weight: 600; }
 .nlist p { margin-top: 3px; color: var(--fg-2); font-size: 14px; }
 .why { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 4px 0 28px; }
@@ -174,3 +174,4 @@ details.trouble dd { margin: 2px 0 0; color: var(--fg-2); }
 .why p { margin-top: 4px; color: var(--fg-2); font-size: 14px; }
 @media (max-width: 900px) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; } }
 @media (max-width: 520px) { .why { grid-template-columns: 1fr; } }
+.guide .txt code { overflow-wrap: anywhere; }
