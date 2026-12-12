@@ -83,6 +83,7 @@ def home(lang, up):
             + "</div></li>"
         )
     trouble = "".join(f"<dt>{d}</dt><dd>{e}</dd>" for d, e in t["trouble"][1])
+    why = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["why"])
     alt = t["installAlt"].replace('href="#install"', 'href="#install"')
     return f"""
 <div class="wrap">
@@ -98,7 +99,8 @@ def home(lang, up):
       <div class="alt">{alt}</div>
     </div>
   </div>
-  <div class="shot hero-shot"><img src="{up}shots/{lang}/window.webp" alt="Lythe" width="1600" height="960"></div>
+  <ul class="why">{why}</ul>
+  <div class="shot hero-shot"><img src="{up}shots/{lang}/hero.webp" alt="{html.escape(t["heroAlt"])}" width="1600" height="960"></div>
 </div>
 <section class="wrap feat" id="try">
   <h2>{t["featH"]}</h2>
@@ -119,7 +121,16 @@ def home(lang, up):
   <p style="margin-top:4px;color:var(--fg-2);font-size:14px">{t["update"]}</p>
   <details class="trouble"><summary>{t["trouble"][0]}</summary><dl>{trouble}</dl></details>
   <p style="margin-top:28px">{t["toGuide"].replace("{guide}", "guide/")}</p>
-</section>"""
+</section>
+{coming(lang)}"""
+
+
+def coming(lang):
+    n = C[lang]["next"]
+    items = "".join(f"<li><h4>{h}</h4><p>{p}</p></li>" for h, p in n["items"])
+    return (
+        f'<section class="wrap next" id="next"><h2>{n["h"]}</h2><ul class="nlist">{items}</ul></section>'
+    )
 
 
 def guide(lang, up):
@@ -180,7 +191,7 @@ def page(lang, which):
 <link rel="alternate" hreflang="ja" href="{SITE}{path_of("ja", which)}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}shots/{lang}/window.webp">
+<meta property="og:image" content="{SITE}shots/{lang}/hero.webp">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{up}style.css">

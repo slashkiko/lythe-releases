@@ -5,8 +5,8 @@
   "navReleases": "Releases",
   "copy": "Copy",
   "copied": "Copied",
-  "h1": "Review pull requests with the groundwork laid out.",
-  "lead": "Lythe is a Mac app for reviewing GitHub pull requests. It tells you which PR to read next and groups the diff by what changed. If you have Claude Code, Codex, GitHub Copilot CLI or Devin installed, it can have that CLI review the PR for you. Lythe has no AI of its own and needs no API key.",
+  "h1": "You follow the meaning. Lythe handles the rest.",
+  "lead": "Lythe groups a diff by meaning and sets renames and moves aside. Finding the next PR, waiting on AI findings and sending all happen in the same window, so your attention stays on what changed.",
   "req": "Apple Silicon Macs only (not Intel). Needs GitHub CLI, signed in.",
   "installHd": "Install with Terminal",
   "installAlt": "Or <a href=\"https://github.com/slashkiko/lythe-releases/releases/latest\">download the .dmg</a>. The .dmg needs one extra command, shown in <a href=\"#install\">Install</a>.",
@@ -35,7 +35,7 @@
     "semantic"
    ],
    [
-    "Reorder with AI",
+    "Analyze PR",
     "An AI CLI splits a large PR into chunks by behavior, and Lythe shows the diff in that order with a short note on each chunk.",
     "reorder"
    ],
@@ -71,7 +71,7 @@
    ],
    [
     "Add an AI CLI (optional)",
-    "Chat, Reorder with AI and Auto review (off until you turn it on) use a CLI on your Mac: Claude Code, Codex, GitHub Copilot CLI or Devin. Install one and sign in. Lythe runs it with its own settings and account, so its usage counts toward that plan. There is no API key to enter in Lythe."
+    "Chat, Analyze PR and Auto review (off until you turn it on) use a CLI on your Mac: Claude Code, Codex, GitHub Copilot CLI or Devin. Install one and sign in. Lythe runs it with its own settings and account, so its usage counts toward that plan. There is no API key to enter in Lythe."
    ]
   ],
   "trouble": [
@@ -116,7 +116,7 @@
     "Read the diff",
     [
      "Tick <b>Viewed</b> on each file as you finish it. If the author changes that file later, Lythe clears the mark and tells you.",
-     "For a large PR, switch to <b>Semantic diff</b> to read by function and type, or press <b>Reorder with AI</b> to read in the order an AI CLI suggests. Semantic diff parses 15 languages and config files without AI."
+     "For a large PR, switch to <b>Semantic diff</b> to read by function and type, or press <b>Analyze PR</b> to read in the order an AI CLI suggests. Semantic diff parses 15 languages and config files without AI."
     ],
     "semantic"
    ],
@@ -248,7 +248,7 @@
    ],
    "reorder": [
     [
-     "Press <b>Reorder with AI</b>. The files are split into chunks in reading order.",
+     "Press <b>Analyze PR</b>. The files are split into chunks in reading order.",
      "Click <b>ⓘ</b> next to a chunk to read what it changes and why.",
      "Press <b>Undo</b> to see the order before."
     ],
@@ -340,7 +340,79 @@
      "Press <b>⌘B</b> for Zen: the list and Chat are put away so the diff gets the whole window. Touch the right edge to bring Chat back."
     ]
    ]
-  ]
+  ],
+  "next": {
+   "h": "Also in Lythe",
+   "items": [
+    [
+     "Chat with any AI",
+     "Claude Code, Codex, Copilot CLI and Devin, plus any agent that speaks ACP (Agent Client Protocol), added with one command line. Answers keep going if you quit Lythe."
+    ],
+    [
+     "Devin in the cloud",
+     "Chat with Devin running in the cloud on the PR's repository. Nothing from your Mac goes with it."
+    ],
+    [
+     "Usage limits",
+     "How much of each plan Claude Code, Codex and Copilot have used, in the status bar and the agent picker."
+    ],
+    [
+     "A sound for approvals",
+     "When an agent waits for your OK and Lythe is in the background, one notification with a sound."
+    ],
+    [
+     "Review time",
+     "Time spent on each PR, file and line. Today's total in the status bar, and all PRs side by side."
+    ],
+    [
+     "Findings to comments",
+     "In Submit review, pick findings from auto review and Chat and send them as line comments."
+    ],
+    [
+     "Widen the diff",
+     "Open a diff file in full. Show hidden lines 20 at a time, or with ⌥ up to the start or end of the function. Added, changed, deleted and moved files are marked."
+    ],
+    [
+     "Checks in auto review",
+     "Formal checks (TLA+, Alloy), a mutation test, and past bugs in the files the PR touches."
+    ],
+    [
+     "Workflows that learn",
+     "Start workflows on push, on review requests or by hand. Lythe suggests fixes and new workflows from how you actually review."
+    ],
+    [
+     "Pick a look",
+     "Choose from eight looks, including frosted glass, raised controls and Liquid Glass with adjustable transparency."
+    ],
+    [
+     "Review on iPhone and iPad",
+     "Open the Lythe running on your Mac from Safari on your iPhone or iPad, over your own private network. The phone keeps no token."
+    ],
+    [
+     "Buttons that stay put",
+     "The button you press and the ones beside it never move, and nothing opens hidden behind something else."
+    ]
+   ]
+  },
+  "why": [
+   [
+    "No hunting for the next PR",
+    "PRs from every repository in one list, in the order to read them. Stacks drawn as a graph."
+   ],
+   [
+    "No tab switching",
+    "Diff, conversation, CI and Chat side by side in one window."
+   ],
+   [
+    "No waiting in another window",
+    "Your Claude Code, Codex, Copilot CLI or Devin reviews right beside the diff, and a second AI checks each finding."
+   ],
+   [
+    "No leaving to send",
+    "Comment, submit, approve and merge from the same window."
+   ]
+  ],
+  "heroAlt": "Lythe in Zen with Semantic diff and Chat open"
  },
  "ja": {
   "navHome": "ホーム",
@@ -348,8 +420,8 @@
   "navReleases": "リリース",
   "copy": "コピー",
   "copied": "コピーしました",
-  "h1": "PR のレビューを、下ごしらえから手伝う。",
-  "lead": "Lythe は GitHub の PR をレビューする Mac アプリです。次に読む PR を示し、差分を変わったものごとにまとめます。Mac に Claude Code・Codex・GitHub Copilot CLI・Devin のどれかが入っていれば、それに PR をレビューさせることもできます。Lythe 自体は AI を持たず、API キーも要りません。",
+  "h1": "あなたは意味を追う。ほかは Lythe が。",
+  "lead": "Lythe は差分を意味のまとまりに分け、名前を変えただけ・移しただけの所を脇に寄せます。次に読む PR を探すことも、AI の指摘を待つことも、送ることも同じ窓で済むので、あなたは変わった意味を追うことだけに集中できます。",
   "req": "Apple Silicon の Mac 専用（Intel Mac では動きません）。ログイン済みの GitHub CLI が要ります。",
   "installHd": "ターミナルで入れる",
   "installAlt": "<a href=\"https://github.com/slashkiko/lythe-releases/releases/latest\">.dmg をダウンロード</a>することもできます。その場合は<a href=\"#install\">入れ方</a>のコマンドを1つ足します。",
@@ -378,7 +450,7 @@
     "semantic"
    ],
    [
-    "AI で並べ替え",
+    "PR を分析",
     "大きな PR を AI CLI が振る舞いごとに切り分け、その順で差分を出します。まとまりごとに短い説明が付きます。",
     "reorder"
    ],
@@ -414,7 +486,7 @@
    ],
    [
     "AI CLI を入れる（任意）",
-    "Chat・AI で並べ替え・自動レビュー（オンにするまで動きません）は、Mac に入っている Claude Code・Codex・GitHub Copilot CLI・Devin のどれかを使います。1つを入れてログインしておきます。Lythe は各 CLI の設定とアカウントのまま動かすので、使った分はその CLI の契約に数えられます。Lythe に API キーは入れません。"
+    "Chat・PR を分析・自動レビュー（オンにするまで動きません）は、Mac に入っている Claude Code・Codex・GitHub Copilot CLI・Devin のどれかを使います。1つを入れてログインしておきます。Lythe は各 CLI の設定とアカウントのまま動かすので、使った分はその CLI の契約に数えられます。Lythe に API キーは入れません。"
    ]
   ],
   "trouble": [
@@ -459,7 +531,7 @@
     "差分を読む",
     [
      "読み終えたファイルには <b>Viewed</b> を付けます。作者があとでそのファイルを変えると、Lythe が印を外して知らせます。",
-     "大きな PR では <b>Semantic diff</b> に切り替えて関数や型ごとに読むか、<b>AI で並べ替え</b> を押して AI CLI が勧める順で読みます。 Semantic diff は AI を使わず、15 の言語と設定ファイルを構文で解析します。"
+     "大きな PR では <b>Semantic diff</b> に切り替えて関数や型ごとに読むか、<b>PR を分析</b> を押して AI CLI が勧める順で読みます。 Semantic diff は AI を使わず、15 の言語と設定ファイルを構文で解析します。"
     ],
     "semantic"
    ],
@@ -591,7 +663,7 @@
    ],
    "reorder": [
     [
-     "<b>AI で並べ替え</b> を押します。ファイルが、読む順のまとまりに分かれます。",
+     "<b>PR を分析</b> を押します。ファイルが、読む順のまとまりに分かれます。",
      "まとまりの横の <b>ⓘ</b> を押すと、何をなぜ変えたかが出ます。",
      "<b>元に戻す</b> で、並べ替える前と比べます。"
     ],
@@ -683,6 +755,78 @@
      "<b>⌘B</b> で Zen になり、一覧と Chat をしまって差分を窓いっぱいに出します。右の端に触れると Chat が出ます。"
     ]
    ]
-  ]
+  ],
+  "next": {
+   "h": "ほかにできること",
+   "items": [
+    [
+     "どの AI とも Chat",
+     "Claude Code・Codex・Copilot CLI・Devin のほか、ACP（Agent Client Protocol）で話す相手ならコマンド1行で足せます。Lythe を閉じても答えは続きます。"
+    ],
+    [
+     "クラウドの Devin",
+     "PR のリポジトリで、クラウドで動く Devin と話せます。Mac の中のものは何も渡しません。"
+    ],
+    [
+     "使用上限",
+     "Claude Code・Codex・Copilot の契約をどれだけ使ったかを、下のバーと相手選びに出します。"
+    ],
+    [
+     "承認待ちを音で",
+     "エージェントが許可を待っていて Lythe が裏にあるとき、音つきの通知を1回出します。"
+    ],
+    [
+     "レビュー時間",
+     "PR・ファイル・行ごとに読んだ時間を数えます。今日の合計は下のバーに出て、全部の PR を並べて比べられます。"
+    ],
+    [
+     "指摘をコメントに",
+     "「レビューを送信」で、自動レビューと Chat の指摘を選んで行コメントとして送れます。"
+    ],
+    [
+     "差分を広げて読む",
+     "差分のファイルを全文で開けます。隠れた行は 20 行ずつ、⌥ で関数の頭や終わりまで出せます。足した・変えた・消した・移したファイルには印が付きます。"
+    ],
+    [
+     "自動レビューの検査",
+     "形式検証（TLA+・Alloy）、ミューテーションテスト、PR が触ったファイルの過去の不具合も使います。"
+    ],
+    [
+     "ワークフローが学ぶ",
+     "push・レビュー依頼・手動でワークフローを始められます。普段のレビューから、直し方と新しいワークフローを提案します。"
+    ],
+    [
+     "見た目を選ぶ",
+     "8つの見た目から選べます。すりガラス、浮き彫り、透明度を変えられる Liquid Glass などがあります。"
+    ],
+    [
+     "iPhone と iPad でレビュー",
+     "Mac で動いている Lythe を、自分だけのネットワーク越しに iPhone や iPad の Safari から開きます。電話にトークンは残しません。"
+    ],
+    [
+     "押した所が動かない",
+     "押したボタンも隣のボタンも動かず、開いたものが何かの裏に隠れることもありません。"
+    ]
+   ]
+  },
+  "why": [
+   [
+    "次の PR を探さない",
+    "リポジトリをまたいだ PR を、読む順に1つに並べます。積み重なった PR はグラフで見えます。"
+   ],
+   [
+    "タブを行き来しない",
+    "差分・会話・CI・Chat が1つの窓に並びます。"
+   ],
+   [
+    "別の窓で AI を待たない",
+    "手元の Claude Code・Codex・Copilot CLI・Devin が差分の隣でレビューし、別の AI が指摘を1件ずつ確かめます。"
+   ],
+   [
+    "送るために窓を移らない",
+    "コメント・送信・承認・マージまで同じ窓でできます。"
+   ]
+  ],
+  "heroAlt": "Zen で Semantic diff と Chat を開いた Lythe"
  }
 }
