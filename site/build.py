@@ -119,7 +119,21 @@ def home(lang, up):
   <p style="margin-top:4px;color:var(--fg-2);font-size:14px">{t["update"]}</p>
   <details class="trouble"><summary>{t["trouble"][0]}</summary><dl>{trouble}</dl></details>
   <p style="margin-top:28px">{t["toGuide"].replace("{guide}", "guide/")}</p>
-</section>"""
+</section>
+{coming(lang)}"""
+
+
+def coming(lang):
+    n = C[lang]["next"]
+    groups = "".join(
+        f'<div class="ngroup"><div class="nlab"><h3>{label}</h3><span class="ntag {"done" if i == 0 else ""}">{tag}</span></div>'
+        f'<ul class="nlist">' + "".join(f"<li><h4>{h}</h4><p>{p}</p></li>" for h, p in items) + "</ul></div>"
+        for i, (label, tag, items) in enumerate(n["groups"])
+    )
+    return (
+        f'<section class="wrap next" id="next"><h2>{n["h"]}</h2>'
+        f'<p class="sub">{n["sub"].replace("{v}", VERSION)}</p>{groups}</section>'
+    )
 
 
 def guide(lang, up):
