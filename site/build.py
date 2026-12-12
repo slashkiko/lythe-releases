@@ -212,6 +212,14 @@ def main():
     (DOCS / "site.js").write_text((ROOT / "site.js").read_text(encoding="utf-8"), encoding="utf-8")
     (DOCS / "favicon.svg").write_text(LOGO.replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"'), encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    # Only a sitemap: robots.txt is read at the domain root, not under /lythe-releases/.
+    pages = [f"{SITE}{path_of(lang, which)}" for lang in ("en", "ja") for which in ("home", "guide")]
+    (DOCS / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in pages)
+        + "</urlset>\n",
+        encoding="utf-8",
+    )
     # The demo itself (docs/demo/en, docs/demo/ja) is a build of the app's UI on sample data
     # and is copied in by hand; only its start-up script lives here.
     (DOCS / "demo" / "boot.js").write_text((ROOT / "demo-boot.js").read_text(encoding="utf-8"), encoding="utf-8")
