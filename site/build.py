@@ -16,7 +16,7 @@ DOCS = ROOT.parent / "docs"
 SITE = "https://slashkiko.github.io/lythe-releases/"
 RELEASES = "https://github.com/slashkiko/lythe-releases/releases"
 INSTALL = "curl -fsSL https://slashkiko.github.io/lythe-releases/install.sh | sh"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 C = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 
