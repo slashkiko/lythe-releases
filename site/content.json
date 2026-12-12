@@ -349,22 +349,6 @@
      "Claude Code, Codex, Copilot CLI and Devin, plus any agent that speaks ACP (Agent Client Protocol), added with one command line. Answers keep going if you quit Lythe."
     ],
     [
-     "Devin in the cloud",
-     "Chat with Devin running in the cloud on the PR's repository. Nothing from your Mac goes with it."
-    ],
-    [
-     "Usage limits",
-     "How much of each plan Claude Code, Codex and Copilot have used, in the status bar and the agent picker."
-    ],
-    [
-     "A sound for approvals",
-     "When an agent waits for your OK and Lythe is in the background, one notification with a sound."
-    ],
-    [
-     "Review time",
-     "Time spent on each PR, file and line. Today's total in the status bar, and all PRs side by side."
-    ],
-    [
      "Findings to comments",
      "In Submit review, pick findings from auto review and Chat and send them as line comments."
     ],
@@ -381,16 +365,8 @@
      "Start workflows on push, on review requests or by hand. Lythe suggests fixes and new workflows from how you actually review."
     ],
     [
-     "Pick a look",
-     "Choose from eight looks, including frosted glass, raised controls and Liquid Glass with adjustable transparency."
-    ],
-    [
      "Review on iPhone and iPad",
      "Open the Lythe running on your Mac from Safari on your iPhone or iPad, over your own private network. The phone keeps no token."
-    ],
-    [
-     "Buttons that stay put",
-     "The button you press and the ones beside it never move, and nothing opens hidden behind something else."
     ]
    ]
   },
@@ -764,22 +740,6 @@
      "Claude Code・Codex・Copilot CLI・Devin のほか、ACP（Agent Client Protocol）で話す相手ならコマンド1行で足せます。Lythe を閉じても答えは続きます。"
     ],
     [
-     "クラウドの Devin",
-     "PR のリポジトリで、クラウドで動く Devin と話せます。Mac の中のものは何も渡しません。"
-    ],
-    [
-     "使用上限",
-     "Claude Code・Codex・Copilot の契約をどれだけ使ったかを、下のバーと相手選びに出します。"
-    ],
-    [
-     "承認待ちを音で",
-     "エージェントが許可を待っていて Lythe が裏にあるとき、音つきの通知を1回出します。"
-    ],
-    [
-     "レビュー時間",
-     "PR・ファイル・行ごとに読んだ時間を数えます。今日の合計は下のバーに出て、全部の PR を並べて比べられます。"
-    ],
-    [
      "指摘をコメントに",
      "「レビューを送信」で、自動レビューと Chat の指摘を選んで行コメントとして送れます。"
     ],
@@ -796,16 +756,8 @@
      "push・レビュー依頼・手動でワークフローを始められます。普段のレビューから、直し方と新しいワークフローを提案します。"
     ],
     [
-     "見た目を選ぶ",
-     "8つの見た目から選べます。すりガラス、浮き彫り、透明度を変えられる Liquid Glass などがあります。"
-    ],
-    [
      "iPhone と iPad でレビュー",
      "Mac で動いている Lythe を、自分だけのネットワーク越しに iPhone や iPad の Safari から開きます。電話にトークンは残しません。"
-    ],
-    [
-     "押した所が動かない",
-     "押したボタンも隣のボタンも動かず、開いたものが何かの裏に隠れることもありません。"
     ]
    ]
   },
