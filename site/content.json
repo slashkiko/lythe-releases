@@ -113,10 +113,22 @@
     "graph"
    ],
    [
+    "Get the gist of the PR",
+    [
+     "A PR opens on its <b>Description</b>. Its nine sections (For you, Description, Commits, Conversation, Checks and more) are listed on the left, and the one you pick fills the right.",
+     "If a check fails on the head, it shows as one line above the description. <b>Request changes</b> puts a request-changes text into the submit screen. A check that always fails for unrelated reasons can be left out of the count with <b>Exclude</b>.",
+     "<b>For you</b> lists unread comments that @ you, newest first."
+    ],
+    null
+   ],
+   [
     "Read the diff",
     [
      "Tick <b>Viewed</b> on each file as you finish it. If the author changes that file later, Lythe clears the mark and tells you.",
-     "For a large PR, switch to <b>Semantic diff</b> to read by function and type, or press <b>Analyze PR</b> to read in the order an AI CLI suggests. Semantic diff parses 15 languages and config files without AI."
+     "For a large PR, switch to <b>Semantic diff</b> to read by function and type, or press <b>Analyze PR</b> to read in the order an AI CLI suggests. Semantic diff parses 15 languages and config files without AI.",
+     "In the gap between hunks, ↓20 and ↑20 show hidden lines 20 at a time. Hold <b>⌥</b> to show up to the start or end of the function in one go.",
+     "To read a file with everything around it, right-click it in the file list and choose <b>Open full file</b>. You get the whole file at head, with added lines and deletions still marked.",
+     "Press <b>⌘B</b> for Zen: the list and Chat are put away so the diff gets the whole window. Touch the right edge to bring Chat back."
     ],
     "semantic"
    ],
@@ -124,7 +136,10 @@
     "Ask an AI",
     [
      "The Chat pane on the right sends the PR, the diff and your comments to the CLI you pick. Start from a template such as <b>Review it</b> or <b>Find what breaks</b>. The CLI sends it to its AI service under your account.",
-     "Want a second opinion? Open another tab with a different CLI and hand it the first answer."
+     "Want a second opinion? Open another tab with a different CLI and hand it the first answer.",
+     "You can talk to Claude Code, Codex, GitHub Copilot CLI and Devin on your Mac, and to Devin in the cloud. Other ACP (Agent Client Protocol) agents can be added with one command line in Settings › Agents, auto review, prompts.",
+     "If you quit Lythe mid-answer, the answer keeps going. When an AI waits for your OK and Lythe is in the background, you get one notification with a sound.",
+     "Under a free-form answer there is <b>Summarize findings</b>. Summarized findings can be picked in the submit screen and sent as line comments."
     ],
     "chat"
    ],
@@ -133,14 +148,16 @@
     [
      "Click the mark at the start of a line to write a comment. Comments stay as drafts until you send them.",
      "Paste a PNG or SVG with <b>⌘V</b>, or drop one from Finder, to attach an image. Images go up to GitHub only when you submit the review, and GitHub cannot delete them afterwards.",
-     "<b>Submit review</b> sends them to GitHub in one go. Approve and merge from the same screen."
+     "<b>Submit review</b> sends them to GitHub in one go. Approve and merge from the same screen.",
+     "Pick what to send by source: your drafts, auto review and each Chat answer, one finding at a time. Switch to <b>Preview</b> to see exactly what goes to GitHub."
     ],
     null
    ],
    [
     "Let it review in the background",
     [
-     "Turn on <b>Auto review</b> in Settings › Agents and prompts. While Lythe is open, PRs you are asked to review get reviewed in priority order. Each PR runs the CLI many times and uses your quota.",
+     "Turn on <b>Auto review</b> in Settings › Agents, auto review, prompts. While Lythe is open, PRs you are asked to review get reviewed in priority order. Each PR runs the CLI many times and uses your quota.",
+     "One AI looks for code and security problems, another AI checks each finding, and only the ones that hold up decide the verdict (LGTM, Needs changes or Needs a human). Findings are marked Major, Nit or Existing (already there before this PR).",
      "Results appear in the <b>Auto review</b> tab of Chat with a verdict. Nothing is posted to GitHub until you send it."
     ],
     "auto"
@@ -293,6 +310,7 @@
     "Let a workflow approve the easy ones",
     [
      "In Settings › <b>Review workflow</b>, lay out steps for each repository. When auto review finishes a PR, Lythe runs it through them in order. A step is either a condition (lines changed, paths touched, CI passing, author, label, number of nits) or a question to an AI CLI (yes or no, one of several options, a list of findings, or whether a person needs to review it). If any step stops the PR, it goes to you.",
+     "A workflow can also start on push, on a review request or by hand. Above the list in Settings, Lythe suggests changes from the workflow log and your own reviews, with the evidence (such as \"35 of 65 times\").",
      "You choose what happens at the end. <b>Record only</b> sends nothing and keeps the result, so you can see how often PRs would have passed. Or have Lythe send an approval when every step passes, or a comment when the PR goes to a person, 2 minutes later, with the findings as line comments if you like.",
      "You can also ask Chat to write one. The answer comes as a workflow block with <b>Register workflow</b> above it."
     ]
@@ -336,8 +354,31 @@
     "links",
     "Open a PR from a link",
     [
-     "Replace <code>https</code> with <code>lythe</code> in any GitHub PR URL, for example <code>lythe://github.com/owner/repo/pull/123</code>, and the PR opens in Lythe. Extra parts such as <code>/files</code> are fine.",
-     "Press <b>⌘B</b> for Zen: the list and Chat are put away so the diff gets the whole window. Touch the right edge to bring Chat back."
+     "Replace <code>https</code> with <code>lythe</code> in any GitHub PR URL, for example <code>lythe://github.com/owner/repo/pull/123</code>, and the PR opens in Lythe. Extra parts such as <code>/files</code> are fine."
+    ]
+   ],
+   [
+    "palette",
+    "Do things without remembering keys",
+    [
+     "<b>⌘P</b> finds and opens a PR, a changed file or a section of the PR by name or number. <b>⌘⇧P</b> (or <b>⌘K</b>) finds and runs an action by name, such as Viewed, Next unread file or Analyze PR.",
+     "For merging and submitting a review, the palette only opens the usual confirmation screen."
+    ]
+   ],
+   [
+    "time",
+    "See how long reviews take",
+    [
+     "Lythe counts the time you spend reading each PR and keeps it on this Mac. It stops after 2 minutes without input and counts time waiting on an AI separately.",
+     "Click <b>Today</b> in the status bar to compare all PRs by time, lines changed, minutes per 100 lines and auto review findings. The clock in a PR's header shows the files you spent longest on, and the time on each line of the diff."
+    ]
+   ],
+   [
+    "remote",
+    "Read on iPhone or iPad",
+    [
+     "Open the Lythe running on your Mac from Safari on your own iPhone or iPad. Nothing to install. Put the Mac and the device on the same owner's Tailscale network, write <code>{\"enabled\": true}</code> to <code>remote.json</code> in Lythe's data folder, and restart Lythe.",
+     "Open <code>http://&lt;your Mac's name&gt;:47180</code> in Safari on the device. The device holds no token: the Mac talks to GitHub and the AI. It cannot open while the Mac is asleep."
     ]
    ]
   ],
@@ -504,10 +545,22 @@
     "graph"
    ],
    [
+    "PR の中身をつかむ",
+    [
+     "PR は <b>本文</b> から開きます。左に節（自分宛・本文・コミット・会話・チェックなど9つ）が並び、選んだ1つだけを右に出します。",
+     "head で失敗しているチェックがあると、本文の上に1行で出ます。<b>修正を依頼</b> で要修正のレビューの文面が送信の画面に入ります。いつも落ちている関係のないチェックは <b>除外</b> で数えなくできます。",
+     "<b>自分宛</b> には、自分を @ で呼んでいてまだ読んでいないコメントが新しい順に並びます。"
+    ],
+    null
+   ],
+   [
     "差分を読む",
     [
      "読み終えたファイルには <b>Viewed</b> を付けます。作者があとでそのファイルを変えると、Lythe が印を外して知らせます。",
-     "大きな PR では <b>Semantic diff</b> に切り替えて関数や型ごとに読むか、<b>PR を分析</b> を押して AI CLI が勧める順で読みます。 Semantic diff は AI を使わず、15 の言語と設定ファイルを構文で解析します。"
+     "大きな PR では <b>Semantic diff</b> に切り替えて関数や型ごとに読むか、<b>PR を分析</b> を押して AI CLI が勧める順で読みます。 Semantic diff は AI を使わず、15 の言語と設定ファイルを構文で解析します。",
+     "ハンクの間の隙間では、↓20・↑20 で隠れた行を 20 行ずつ出せます。<b>⌥</b> を押すと、関数の頭や終わりまで一度に出せます。",
+     "まわりのコードごと読みたいときは、ファイル一覧の右クリックで <b>全文で開く</b> を選びます。足した行と消した場所に印が付いたまま、head の全文が出ます。",
+     "<b>⌘B</b> で Zen になり、一覧と Chat をしまって差分を窓いっぱいに出します。右の端に触れると Chat が出ます。"
     ],
     "semantic"
    ],
@@ -515,7 +568,10 @@
     "AI に聞く",
     [
      "右の Chat は、PR・差分・自分のコメントを選んだ CLI に渡します。<b>レビューする</b> や <b>壊れる所を探す</b> などの定型文から始められます。 CLI は自分のアカウントでその AI サービスへ送ります。",
-     "別の意見がほしいときは、別の CLI でタブを開き、最初の答えを渡します。"
+     "別の意見がほしいときは、別の CLI でタブを開き、最初の答えを渡します。",
+     "相手は Mac に入っている Claude Code・Codex・GitHub Copilot CLI・Devin と、クラウドの Devin です。ほかの ACP（Agent Client Protocol）の相手も、設定の「エージェント・自動レビュー・プロンプト」からコマンド1行で足せます。",
+     "答えの途中で Lythe を閉じても、答えは続きます。AI が許可を待っていて Lythe が裏にあるときは、音つきの通知が1回出ます。",
+     "自由に聞いた答えの下には <b>指摘をまとめる</b> が出ます。まとめた指摘は、送信の画面で選んで行コメントにできます。"
     ],
     "chat"
    ],
@@ -524,14 +580,16 @@
     [
      "行の頭の印を押すとコメントを書けます。送るまでは下書きのまま残ります。",
      "PNG と SVG は <b>⌘V</b> で貼るか Finder から落とすと、画像として付きます。画像が GitHub に上がるのはレビューを送ったときで、上げた画像は GitHub から消せません。",
-     "<b>レビューを送信</b> で GitHub にまとめて送ります。承認（Approve）とマージも同じ画面からできます。"
+     "<b>レビューを送信</b> で GitHub にまとめて送ります。承認（Approve）とマージも同じ画面からできます。",
+     "送るものは出所ごとに選びます。手元の下書き・自動レビュー・Chat の答えが並び、指摘は1件ずつ入れ外しできます。<b>見る</b> に切り替えると、GitHub へ実際に渡す本文が出ます。"
     ],
     null
    ],
    [
     "裏でレビューさせる",
     [
-     "設定の「エージェントとプロンプト」で <b>自動レビュー</b> をオンにします。Lythe を開いている間、レビューを頼まれた PR を優先度の順にレビューします。 1つの PR で CLI を何度も起動するので、利用枠を使います。",
+     "設定の「エージェント・自動レビュー・プロンプト」で <b>自動レビュー</b> をオンにします。Lythe を開いている間、レビューを頼まれた PR を優先度の順にレビューします。 1つの PR で CLI を何度も起動するので、利用枠を使います。",
+     "指摘を探す AI がコードとセキュリティの面から指摘を挙げ、別の AI が1件ずつ確かめ、残ったものだけで判定（LGTM・Needs changes・要判断）を決めます。指摘は Major・Nit・Existing（この PR より前からある問題）に分かれます。",
      "結果は Chat の <b>自動レビュー</b> タブに判定つきで出ます。自分で送るまで GitHub には何も投稿しません。"
     ],
     "auto"
@@ -684,6 +742,7 @@
     "易しい PR はワークフローに通させる",
     [
      "設定の <b>レビューのワークフロー</b> で、リポジトリごとに段を並べます。自動レビューが PR を読み終えると、Lythe はその PR を段の順に通します。段は、条件（変えた行数・触ったパス・CI の通過・作者・ラベル・細かい指摘の数）か、AI CLI への問い（はい／いいえ・選択肢のどれか・指摘の一覧・人のレビューが要るか）です。どこかの段で止まった PR は人に回ります。",
+     "ワークフローは、自動レビューの後のほか、push・レビュー依頼・手動でも始められます。設定の一覧の上には、ワークフローの記録と自分のレビューから作った直し方の提案が、「65 回中 35 回」のような根拠つきで並びます。",
      "最後に何をするかは自分で選びます。<b>記録だけ</b> なら何も送らず結果だけを残すので、どれだけ通ったはずかを先に確かめられます。送る設定にすると、全部の段を通った PR には承認を、人に回った PR にはコメントを、2分後に送ります。指摘を行コメントとして添えることもできます。",
      "Chat に頼んで書かせることもできます。答えにワークフローの枠が付き、その上の <b>ワークフローに登録</b> で入ります。"
     ]
@@ -725,10 +784,33 @@
    ],
    [
     "links",
-    "リンクから開く・差分を広く読む",
+    "リンクから開く",
     [
-     "GitHub の PR の URL の <code>https</code> を <code>lythe</code> に打ち替えると（<code>lythe://github.com/owner/repo/pull/123</code>）、その PR が Lythe で開きます。<code>/files</code> などが付いていても開きます。",
-     "<b>⌘B</b> で Zen になり、一覧と Chat をしまって差分を窓いっぱいに出します。右の端に触れると Chat が出ます。"
+     "GitHub の PR の URL の <code>https</code> を <code>lythe</code> に打ち替えると（<code>lythe://github.com/owner/repo/pull/123</code>）、その PR が Lythe で開きます。<code>/files</code> などが付いていても開きます。"
+    ]
+   ],
+   [
+    "palette",
+    "キーを覚えずに操作する",
+    [
+     "<b>⌘P</b> で PR・変わったファイル・PR の節を名前や番号で探して開きます。<b>⌘⇧P</b>（または <b>⌘K</b>）で、Viewed・次の未読のファイルへ・PR を分析などの操作を名前で探して実行します。",
+     "マージとレビューの送信は、パレットからはいつもの確認の画面を開くだけです。"
+    ]
+   ],
+   [
+    "time",
+    "レビューにかけた時間を見る",
+    [
+     "Lythe は PR を読んでいた時間を PR ごとに数え、この Mac に残します。手が2分止まると止め、AI の答えを待つ間は別に数えます。",
+     "下のバーの <b>今日 N分</b> を押すと、全部の PR を時間・変更行・100 行あたりの分・自動レビューの指摘の数で並べて比べられます。PR の見出しの時計からは、長く読んだファイルや、差分の行ごとの時間が見られます。"
+    ]
+   ],
+   [
+    "remote",
+    "iPhone や iPad で読む",
+    [
+     "Mac で動いている Lythe を、自分の iPhone や iPad の Safari から開けます。アプリは入れません。Mac と端末を同じ持ち主の Tailscale につなぎ、Lythe のデータの置き場の <code>remote.json</code> に <code>{\"enabled\": true}</code> と書いて起動し直します。",
+     "端末の Safari で <code>http://&lt;Mac の名前&gt;:47180</code> を開きます。トークンは端末に置かず、GitHub と AI に話すのは Mac です。Mac が眠っていると開けません。"
     ]
    ]
   ],
