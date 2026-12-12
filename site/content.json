@@ -377,8 +377,10 @@
     "remote",
     "Read on iPhone or iPad",
     [
-     "Open the Lythe running on your Mac from Safari on your own iPhone or iPad. Nothing to install. Put the Mac and the device on the same owner's Tailscale network, write <code>{\"enabled\": true}</code> to <code>remote.json</code> in Lythe's data folder, and restart Lythe.",
-     "Open <code>http://&lt;your Mac's name&gt;:47180</code> in Safari on the device. The device holds no token: the Mac talks to GitHub and the AI. It cannot open while the Mac is asleep."
+     "Open the Lythe running on your Mac from Safari on your own iPhone or iPad. Nothing to install. Choose how to connect in Settings › <b>Open from iPhone and iPad</b>; changes there take effect right away.",
+     "On your home Wi-Fi, press <b>Mark safe</b> on <b>Current network</b>, then press <b>Register a device</b> and scan the QR code with the device's camera. The code expires after 120 seconds and works once. Lythe listens only while the Mac is on that network. Don't open it on Wi-Fi outside your home.",
+     "Away from home, put the Mac and the device on the same Tailscale account and turn on <b>Allow opening over Tailscale</b>.",
+     "Either way, the device holds no GitHub token: the Mac talks to GitHub and the AI. It cannot open while the Mac is asleep."
     ]
    ]
   ],
@@ -407,7 +409,7 @@
     ],
     [
      "Review on iPhone and iPad",
-     "Open the Lythe running on your Mac from Safari on your iPhone or iPad, over your own private network. The phone keeps no token."
+     "Open the Lythe running on your Mac from Safari on your iPhone or iPad. At home, register the device with a QR code; away from home, use Tailscale. The device keeps no token."
     ]
    ]
   },
@@ -809,8 +811,10 @@
     "remote",
     "iPhone や iPad で読む",
     [
-     "Mac で動いている Lythe を、自分の iPhone や iPad の Safari から開けます。アプリは入れません。Mac と端末を同じ持ち主の Tailscale につなぎ、Lythe のデータの置き場の <code>remote.json</code> に <code>{\"enabled\": true}</code> と書いて起動し直します。",
-     "端末の Safari で <code>http://&lt;Mac の名前&gt;:47180</code> を開きます。トークンは端末に置かず、GitHub と AI に話すのは Mac です。Mac が眠っていると開けません。"
+     "Mac で動いている Lythe を、自分の iPhone や iPad の Safari から開けます。アプリは入れません。設定の <b>iPhone・iPad から開く</b> で、つなぎ方を選びます。押すとすぐ効きます。",
+     "家の Wi-Fi では、<b>今のネットワーク</b> を <b>安全にする</b> で登録してから、<b>端末を登録</b> で出る QR を端末のカメラで読みます。QR は 120 秒で切れ、1回だけ使えます。Mac がそのネットワークにいる間だけ開けます。家の外の Wi-Fi では開かないでください。",
+     "家の外からは、Mac と端末を同じアカウントの Tailscale に入れ、<b>Tailscale から開けるようにする</b> を入れます。",
+     "どちらでも、端末には GitHub のトークンを置きません。GitHub と AI に話すのは Mac です。Mac が眠っていると開けません。"
     ]
    ]
   ],
@@ -839,7 +843,7 @@
     ],
     [
      "iPhone と iPad でレビュー",
-     "Mac で動いている Lythe を、自分だけのネットワーク越しに iPhone や iPad の Safari から開きます。電話にトークンは残しません。"
+     "Mac で動いている Lythe を、iPhone や iPad の Safari から開きます。家の Wi-Fi なら QR で端末を登録するだけ、家の外からは Tailscale で。端末にトークンは残しません。"
     ]
    ]
   },
