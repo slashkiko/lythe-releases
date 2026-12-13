@@ -139,6 +139,7 @@
      "Want a second opinion? Open another tab with a different CLI and hand it the first answer.",
      "You can talk to Claude Code, Codex, GitHub Copilot CLI and Devin on your Mac, and to Devin in the cloud. Other ACP (Agent Client Protocol) agents can be added with one command line in Settings › Agents, auto review, prompts.",
      "If you quit Lythe mid-answer, the answer keeps going. When an AI waits for your OK and Lythe is in the background, you get one notification with a sound.",
+     "When an AI hits its usage limit, Lythe skips it and uses the next one in Settings › <b>When an agent hits its usage limit</b>. This applies to auto review, Analyze PR and new chats. If a conversation stops midway, <b>Continue with …</b> opens a new tab with another agent and your last question.",
      "Under a free-form answer there is <b>Summarize findings</b>. Summarized findings can be picked in the submit screen and sent as line comments."
     ],
     "chat"
@@ -573,6 +574,7 @@
      "別の意見がほしいときは、別の CLI でタブを開き、最初の答えを渡します。",
      "相手は Mac に入っている Claude Code・Codex・GitHub Copilot CLI・Devin と、クラウドの Devin です。ほかの ACP（Agent Client Protocol）の相手も、設定の「エージェント・自動レビュー・プロンプト」からコマンド1行で足せます。",
      "答えの途中で Lythe を閉じても、答えは続きます。AI が許可を待っていて Lythe が裏にあるときは、音つきの通知が1回出ます。",
+     "使用上限に達した AI は飛ばして、設定の「上限に達したときの代わり」の順で次の相手を使います。自動レビュー・PR を分析・新しい Chat に効きます。会話の途中で止まったときは <b>○○で続ける</b> で、別の相手の新しいタブに最後の問いが入ります。",
      "自由に聞いた答えの下には <b>指摘をまとめる</b> が出ます。まとめた指摘は、送信の画面で選んで行コメントにできます。"
     ],
     "chat"
