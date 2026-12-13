@@ -23,7 +23,7 @@ document.querySelectorAll("img[data-fit]").forEach((img) => {
 });
 
 // The live demo: the real UI on sample data in an iframe, moved to a scene by the tabs.
-// Narrow screens and failed starts keep the screenshot.
+// On touch and narrow screens it uses the app's iPhone and iPad layout; a failed start keeps the screenshot.
 (() => {
   const root = document.querySelector(".try");
   if (!root) return;
@@ -32,11 +32,20 @@ document.querySelectorAll("img[data-fit]").forEach((img) => {
   const view = root.querySelector(".demo-view");
   const still = root.querySelector(".demo-still");
   const note = root.querySelector(".demo-note");
-  const wide = matchMedia("(min-width: 900px) and (pointer: fine)");
+  // Touch screens and narrow pages get the app's iPhone and iPad layout at its real size.
+  const phone = () => matchMedia("(pointer: coarse)").matches || view.clientWidth < 900;
   let frame = null, ready = false, current = tabs[0].dataset.scene;
 
   const fit = () => {
     if (!frame) return;
+    if (phone()) {
+      const h = Math.round(Math.min(Math.max(innerHeight - 140, 480), 860));
+      frame.style.width = view.clientWidth + "px";
+      frame.style.height = h + "px";
+      frame.style.transform = "none";
+      if (ready) view.style.height = h + "px";
+      return;
+    }
     const scale = view.clientWidth / W;
     frame.style.width = W + "px";
     frame.style.height = H + "px";
@@ -74,7 +83,6 @@ document.querySelectorAll("img[data-fit]").forEach((img) => {
   });
   const start = () => {
     if (frame) return;
-    if (!wide.matches) { note.textContent = root.dataset.narrow; return; }
     frame = document.createElement("iframe");
     frame.title = "Lythe demo";
     frame.src = `${root.dataset.up}demo/${root.dataset.lang}/`;
@@ -83,7 +91,6 @@ document.querySelectorAll("img[data-fit]").forEach((img) => {
     setTimeout(() => { if (!ready) note.textContent = root.dataset.fail; }, 12000);
   };
   addEventListener("resize", fit);
-  wide.addEventListener("change", start);
   // Start loading once the section is close, so the hero is not slowed down.
   new IntersectionObserver((es, io) => {
     if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); }

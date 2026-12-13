@@ -135,6 +135,7 @@ details.trouble dd { margin: 2px 0 0; color: var(--fg-2); }
 .demo-bar a { color: var(--fg-2); white-space: nowrap; text-decoration: none; }
 .demo-bar a:hover { color: var(--fg); }
 .try:not(.live) .demo-bar a { display: none; }
+@media (max-width: 520px) { .demo-bar { flex-wrap: wrap; row-gap: 2px; font-size: 12px; } .demo-note { flex-basis: 100%; } }
 .demo-view { position: relative; overflow: hidden; }
 .demo-still { display: block; width: 100%; height: auto; }
 .demo-view iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #141a20; }
