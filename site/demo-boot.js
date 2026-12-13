@@ -1,6 +1,15 @@
 /* Starts the Lythe UI on sample data for the website and moves it to a scene when the page asks. */
 (function () {
   var lang = /\/ja\/[^/]*$/.test(location.pathname) ? "ja" : "en";
+  // On touch screens and narrow frames, use the layout the app gives iPhone and iPad
+  // (the same mark the Mac adds when a device opens it), and let the visitor drive it by hand.
+  var phone = matchMedia("(pointer: coarse)").matches || innerWidth < 900;
+  if (phone) {
+    var mark = document.createElement("meta");
+    mark.name = "lythe-remote";
+    mark.content = "1";
+    document.head.appendChild(mark);
+  }
   var ja = lang === "ja";
   var FIXED = Date.parse("2026-08-26T12:00:00+09:00");
   var Real = Date;
@@ -121,7 +130,7 @@
     reorder: async function () {
       await set("button.activity-graph", false); await set("button.activity-chat", false);
       await pick103(); await tab(ja ? /^差分/ : /^Diff/);
-      hint(function () { return byText("button", ja ? /^AI で並べ替え$/ : /^Reorder with AI$/); });
+      hint(function () { return byText("button", ja ? /^PR を分析$/ : /^Analyze PR$/); });
     },
     auto: async function () {
       await set("button.activity-graph", false); await pick103(); await set("button.activity-chat", true);
@@ -136,7 +145,7 @@
   window.addEventListener("message", function (e) {
     var d = e.data;
     if (e.source !== parent || !d || d.type !== "lythe-demo" || !scenes[d.scene]) return;
-    busy = busy.then(function () { return scenes[d.scene](); }).then(function () {
+    busy = busy.then(function () { return phone ? null : scenes[d.scene](); }).then(function () {
       parent.postMessage({ type: "lythe-demo-at", scene: d.scene }, "*");
     });
   });
