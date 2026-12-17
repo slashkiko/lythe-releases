@@ -184,6 +184,7 @@ def page(lang, which):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="c-f0x9CE-XUOX0P4VxhZF8GHD6jvH0VW4dMsiFEy0GQ">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{here}">
